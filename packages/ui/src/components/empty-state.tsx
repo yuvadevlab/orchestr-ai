@@ -2,7 +2,6 @@
  * @file empty-state.tsx
  * @description Unified, cybernetic-themed empty state component for OrchestrAI Console.
  * @module apps/console/components/ui
- * @author yuva.devlab@gmail.com
  */
 
 import React from "react";

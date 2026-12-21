@@ -1,7 +1,6 @@
 /**
  * @file apps/console/src/features/auth/index.ts
  * @description Central barrel export for authentication views, components, and types.
- * @author yuva.devlab@gmail.com
  * @module @orchestr-ai/console/features/auth
  */
 

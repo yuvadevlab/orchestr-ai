@@ -1,7 +1,6 @@
 /**
  * @file apps/console/src/features/auth/types.ts
  * @description Types and interfaces for authentication flows and validation states.
- * @author yuva.devlab@gmail.com
  * @module @orchestr-ai/console/features/auth
  */
 

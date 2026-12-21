@@ -3,7 +3,6 @@
  * @description Accessible, animated shimmer skeleton primitives and precomposed layout skeletons.
  * Replaces static "Loading..." text with layout-preserving placeholders.
  * @module apps/console/components/ui
- * @author yuva.devlab@gmail.com
  */
 
 import React from "react";

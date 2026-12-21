@@ -4,7 +4,6 @@
  * @file sidebar-nav.tsx
  * @description Sidebar navigation component dynamically populated from database API.
  * @module apps/console/components/dashboard
- * @author yuva.devlab@gmail.com
  */
 
 import React from "react";

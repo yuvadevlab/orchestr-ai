@@ -1,7 +1,6 @@
 /**
  * @file apps/gateway/src/routes/auth.route.ts
  * @description REST API routes for authentication and DevLab SSO integration.
- * @author yuva.devlab@gmail.com
  * @module apps/gateway/routes
  */
 

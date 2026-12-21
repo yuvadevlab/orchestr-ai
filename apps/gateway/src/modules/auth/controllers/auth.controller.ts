@@ -1,7 +1,6 @@
 /**
  * @file apps/gateway/src/controllers/auth.controller.ts
  * @description HTTP controller mediating authentication flows with DevLab Central SSO.
- * @author yuva.devlab@gmail.com
  * @module apps/gateway/controllers
  */
 

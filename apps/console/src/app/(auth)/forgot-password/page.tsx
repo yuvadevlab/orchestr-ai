@@ -2,7 +2,6 @@
  * @file apps/console/src/app/(auth)/forgot-password/page.tsx
  * @description Pure SSR Server Component route wrapper for OrchestrAI password recovery.
  * Delegates password recovery directly to DevLab Central Portal.
- * @author yuva.devlab@gmail.com
  * @module @orchestr-ai/console/app/auth
  */
 

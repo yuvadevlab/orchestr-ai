@@ -2,7 +2,6 @@
  * @file loading-state.tsx
  * @description Generic Loading component following reference typography.
  * @module apps/console/components/ui
- * @author yuva.devlab@gmail.com
  */
 
 import React from "react";

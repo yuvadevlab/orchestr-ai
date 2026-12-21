@@ -1,7 +1,6 @@
 /**
  * @file packages/ui/src/styles/canvas.css
  * @description Side-by-side interactive canvas pane (diff, code, terminal, preview) for OrchestrAI.
- * @author yuva.devlab@gmail.com
  */
 
 .orch-canvas-pane {

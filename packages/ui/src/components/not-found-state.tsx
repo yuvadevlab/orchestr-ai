@@ -2,7 +2,6 @@
  * @file not-found-state.tsx
  * @description Generic 404 Not Found component matching reference design layout & typography.
  * @module apps/console/components/ui
- * @author yuva.devlab@gmail.com
  */
 
 "use client";

@@ -2,7 +2,6 @@
  * @file packages/ui/src/styles/reset.css
  * @description Base resets, typography tokens, and layout normalizations for OrchestrAI.
  * Governed under W3C Cascade Layer @layer dl-reset.
- * @author yuva.devlab@gmail.com
  */
 
 @layer dl-reset {

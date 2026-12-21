@@ -5,7 +5,6 @@
  * @description Design System FormDialog component powered by @yuva-devlab/ui Dialog primitives.
  * Features accessible focus management, portal mounting, fixed header, scrollable body, and pinned action footer.
  * @module apps/console/components/ui
- * @author yuva.devlab@gmail.com
  */
 
 import React, { useState, useEffect } from "react";

@@ -1,7 +1,6 @@
 /**
  * @fileoverview Classname formatting and string utilities for React Components.
  * Adheres strictly to the 250-line maximum rule.
- * @author yuva.devlab@gmail.com
  */
 
 import { clsx, type ClassValue } from "clsx";

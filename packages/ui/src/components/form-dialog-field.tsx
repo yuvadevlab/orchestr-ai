@@ -5,7 +5,6 @@
  * @description Design system FormDialogField component rendering validated form inputs.
  * Supports text, textarea, number, and rich select controls with option descriptions.
  * @module apps/console/components/ui
- * @author yuva.devlab@gmail.com
  */
 
 import React from "react";

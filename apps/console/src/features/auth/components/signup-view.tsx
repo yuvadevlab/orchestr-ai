@@ -1,7 +1,6 @@
 /**
  * @file apps/console/src/features/auth/components/signup-view.tsx
  * @description Client view redirecting operator registration to DevLab Portal Central SSO.
- * @author yuva.devlab@gmail.com
  * @module @orchestr-ai/console/features/auth
  */
 

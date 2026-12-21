@@ -2,7 +2,6 @@
  * @file apps/console/src/lib/routes.ts
  * @description Centralized application and DevLab SSO route path catalog.
  * Eliminates hardcoded URL string literals and provides canonical SSO redirect builders.
- * @author yuva.devlab@gmail.com
  * @module @orchestr-ai/console/lib/routes
  */
 

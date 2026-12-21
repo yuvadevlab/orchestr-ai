@@ -2,7 +2,6 @@
  * @file apps/console/src/middleware.ts
  * @description Authentication edge middleware enforcing session checks and DevLab SSO redirect.
  * Modeled after FinAI's centralized authentication architecture.
- * @author yuva.devlab@gmail.com
  * @module @orchestr-ai/console/middleware
  */
 

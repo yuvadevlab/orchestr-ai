@@ -2,7 +2,6 @@
  * @file apps/console/src/app/(auth)/login/page.tsx
  * @description Pure SSR Server Component route wrapper for OrchestrAI Console SSO login.
  * Delegates authentication directly to DevLab Central Portal SSO.
- * @author yuva.devlab@gmail.com
  * @module @orchestr-ai/console/app/auth
  */
 

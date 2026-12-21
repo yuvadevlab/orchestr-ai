@@ -2,7 +2,6 @@
  * @file apps/console/src/features/auth/components/login-view.tsx
  * @description Client view for OrchestrAI Console delegating authentication to DevLab Portal Central SSO.
  * Automatically purges stale session markers and redirects to DevLab SSO.
- * @author yuva.devlab@gmail.com
  * @module @orchestr-ai/console/features/auth
  */
 

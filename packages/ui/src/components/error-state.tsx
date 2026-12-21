@@ -2,7 +2,6 @@
  * @file error-state.tsx
  * @description Generic dynamic Error component following reference design typography.
  * @module apps/console/components/ui
- * @author yuva.devlab@gmail.com
  */
 
 "use client";

@@ -4,7 +4,6 @@
  * @file top-bar.tsx
  * @description Operational telemetry indicators, live tenant identity, theme toggles, guide drawer, and auth controls.
  * @module apps/console/components/dashboard
- * @author yuva.devlab@gmail.com
  */
 
 import React from "react";

@@ -22,7 +22,7 @@ interface ToolGroup {
 }
 
 /**
- * Tool Registry view matching orchestrai-src design:
+ * Tool Registry view matching orchestr-ai-src design:
  * Dynamically groups capabilities into permissioned categories without calls/ms metrics.
  * Contextual category blurbs are dynamically driven by server-side platform configurations.
  */

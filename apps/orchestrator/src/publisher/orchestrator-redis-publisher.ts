@@ -68,7 +68,7 @@ export class OrchestratorRedisPublisher {
   }
 
   /**
-   * Publishes an event to the execution channel: `orchestrai:realtime:execution:<executionId>`.
+   * Publishes an event to the execution channel: `orchestr-ai:realtime:execution:<executionId>`.
    *
    * @param executionId - Execution run identifier
    * @param event - Event name (e.g., 'token', 'step', 'state', 'done')
@@ -79,7 +79,7 @@ export class OrchestratorRedisPublisher {
       return;
     }
 
-    const channel = `orchestrai:realtime:execution:${executionId}`;
+    const channel = `orchestr-ai:realtime:execution:${executionId}`;
     const payload: OrchestratorPubSubEvent = {
       event,
       data,

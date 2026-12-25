@@ -4,7 +4,7 @@
  * @module @orchestr-ai/events/kafka
  */
 
-import type { DomainEventEnvelope } from "@orchestr-ai/core";
+import { APP_ID, type DomainEventEnvelope } from "@orchestr-ai/core";
 import type { IEventPublisher } from "../contracts";
 
 /** Kafka publisher options configuration */
@@ -43,7 +43,7 @@ export class KafkaStreamPublisher implements IEventPublisher {
    * Publishes a single domain event envelope to target topic.
    */
   public async publish(event: DomainEventEnvelope): Promise<void> {
-    const topic = this.options.defaultTopic ?? `orchestrai.events.${event.eventType}`;
+    const topic = this.options.defaultTopic ?? `${APP_ID}.events.${event.eventType}`;
 
     if (!this.isConnected) {
       await this.connect();

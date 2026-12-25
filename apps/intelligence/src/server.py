@@ -3,6 +3,8 @@ apps/intelligence/src/server.py
 FastAPI HTTP and streaming server exposing LangGraph execution and Conversational RAG.
 """
 
+import json
+from pathlib import Path
 from typing import Any
 
 import uvicorn
@@ -17,6 +19,9 @@ from .mode_router import (
     get_mode_instructions,
 )
 from .retrieval import retrieve_selective_history
+
+ROOT_PACKAGE_JSON = Path(__file__).resolve().parents[3] / "package.json"
+APP_ID = json.loads(ROOT_PACKAGE_JSON.read_text())["name"]
 
 app = FastAPI(
     title="OrchestrAI Intelligence Service",
@@ -78,7 +83,7 @@ async def health_check():
     """Service health probe endpoint."""
     return {
         "status": "ok",
-        "service": "orchestrai-intelligence",
+        "service": f"{APP_ID}-intelligence",
         "ollama_host": settings.ollama_host,
     }
 

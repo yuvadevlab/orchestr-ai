@@ -67,10 +67,10 @@ export async function signRequest(
   const signature = bufferToHex(signatureBuffer);
 
   return {
-    "x-orchestrai-client-id": clientId,
-    "x-orchestrai-timestamp": timestamp,
-    "x-orchestrai-nonce": nonce,
-    "x-orchestrai-signature": signature,
-    "x-orchestrai-content-hash": contentHash,
+    "x-orchestr-ai-client-id": clientId,
+    "x-orchestr-ai-timestamp": timestamp,
+    "x-orchestr-ai-nonce": nonce,
+    "x-orchestr-ai-signature": signature,
+    "x-orchestr-ai-content-hash": contentHash,
   };
 }

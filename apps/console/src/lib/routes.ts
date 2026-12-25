@@ -5,10 +5,12 @@
  * @module @orchestr-ai/console/lib/routes
  */
 
+import { APP_ID as ROOT_APP_ID } from "@orchestr-ai/shared-types";
+
 export const DEVLAB_PORTAL_WEB_URL =
   process.env.NEXT_PUBLIC_DEVLAB_PORTAL_WEB_URL || "http://localhost:3000";
 
-export const APP_ID = "orchestrai";
+export const APP_ID = ROOT_APP_ID;
 
 /** Options for initiating authentication against DevLab Portal SSO */
 export interface DevLabPortalLoginOptions {

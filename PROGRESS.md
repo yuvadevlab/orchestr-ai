@@ -19,11 +19,11 @@ Live progress tracking for the **OrchestrAI** Universal Autonomous AI Agent & Co
 
 - [x] Native PostgreSQL 16 + Prisma 7 ORM pipeline (Zero-Docker required)
 - [x] Declarative schema (`schema.prisma`) with 15 production models (Tenants, Users, Agents, Executions, Conversations, Messages, Memory, Outbox)
-- [x] Automated migrations applied to `orchestrai_dev` (`pnpm db:migrate`)
+- [x] Automated migrations applied to `orchestr-ai_dev` (`pnpm db:migrate`)
 - [x] `pg.Pool` connection adapter with `@prisma/adapter-pg`
 - [x] Round-trip latency and pool health probe (`checkDatabaseHealth`)
 - [x] Row-level multi-tenant query isolation (`executeTenantQuery`)
-- [x] Zero-Docker embedded JSON fallback (`.data/orchestrai-local-store.json`)
+- [x] Zero-Docker embedded JSON fallback (`.data/orchestr-ai-local-store.json`)
 
 ---
 
@@ -93,7 +93,7 @@ Live progress tracking for the **OrchestrAI** Universal Autonomous AI Agent & Co
 ### Milestone 8: Autonomous Multi-Turn Execution & HITL Multi-Workspace Security
 
 - [x] `@orchestr-ai/prompts` — Centralized persona prompts, autonomous tool prompt specifications, and template builders
-- [x] Multi-Workspace Trust Engine (`PermissionPolicyManager`) with `.orchestrai/permissions.json` file-backed persistence
+- [x] Multi-Workspace Trust Engine (`PermissionPolicyManager`) with `.orchestr-ai/permissions.json` file-backed persistence
 - [x] Continuous Multi-Turn Context Memory — Dynamic message history passing across turns ensuring LLM context retention
 - [x] PostgreSQL Thread & Message Persistence — Synchronizing user prompts and assistant outputs into Prisma `conversations` and `messages` tables
 - [x] Bash Clearance & Child Process Sandbox — Proper working directory anchoring and permission resolution
@@ -123,7 +123,7 @@ Live progress tracking for the **OrchestrAI** Universal Autonomous AI Agent & Co
 
 ### Phase 11 — The Distributed Real-Time Backbone & BullMQ Queue Dispatch
 
-- [x] **Redis Pub/Sub Event Streaming**: Gateway publishes live LLM tokens, tool calls, and approval events to `orchestrai:realtime:execution:<id>`.
+- [x] **Redis Pub/Sub Event Streaming**: Gateway publishes live LLM tokens, tool calls, and approval events to `orchestr-ai:realtime:execution:<id>`.
 - [x] **Realtime SSE & WebSocket Broadcast**: `apps/realtime` subscribes to Redis Pub/Sub channels and fans out SSE streams directly to subscribers.
 - [x] **BullMQ Background Execution Producer**: `apps/gateway` enqueues background/async execution workloads via `AgentExecutionProducer` to BullMQ.
 - [x] **Worker Daemon Ready**: `apps/worker` runs `AgentExecutionWorker` polling Redis queues with `OrchestrAIRuntime` DAG execution.
@@ -152,10 +152,10 @@ Live progress tracking for the **OrchestrAI** Universal Autonomous AI Agent & Co
   - Hardened bash tool execution against process hangs and unhandled timeout rejections by returning POSIX standard exit code 124 on timeout rather than unhandled promise rejection.
   - Guided autonomous system prompts to exclude heavy folders (`node_modules`, `.git`) when searching and search sibling folders for external repositories.
 - [x] **Multi-Repository Trust Boundaries & Provenance-Guarded Anti-Hallucination**:
-  - Injected dynamic active workspace identity (`orchestrai`) and detected sibling repositories in parent directory (`finai`, `devlab-shared`, etc.) into `buildInitialConversationHistory`.
-  - Added smart sibling candidate resolution in `sanitizePath` and `checkPermission`: paths like `finai/package.json` resolve to `../finai/package.json` outside the workspace root, correctly triggering interactive HITL clearance cards.
-  - Added explicit filesystem provenance headers to `read_file` tool output (`[File: ... (Workspace: "orchestrai", path: ...)]`) so the model never confuses files from the current repo with external projects.
-  - Updated tool call prompt examples to specify `apps/gateway/src/index.ts` and `../finai/package.json` rather than bare `package.json`.
+  - Injected dynamic active workspace identity (`orchestr-ai`) and detected sibling repositories in parent directory (`fin-ai`, `devlab-shared`, etc.) into `buildInitialConversationHistory`.
+  - Added smart sibling candidate resolution in `sanitizePath` and `checkPermission`: paths like `fin-ai/package.json` resolve to `../fin-ai/package.json` outside the workspace root, correctly triggering interactive HITL clearance cards.
+  - Added explicit filesystem provenance headers to `read_file` tool output (`[File: ... (Workspace: "orchestr-ai", path: ...)]`) so the model never confuses files from the current repo with external projects.
+  - Updated tool call prompt examples to specify `apps/gateway/src/index.ts` and `../fin-ai/package.json` rather than bare `package.json`.
 
 ---
 
@@ -179,7 +179,7 @@ Live progress tracking for the **OrchestrAI** Universal Autonomous AI Agent & Co
   - Created `DbGrantService` in Gateway for querying active grants, resolving approval promises, and revoking authorizations.
 - [x] **Multi-Turn HITL Clearance Resolution & SSE Stream Heartbeat Resilience**:
   - **Component State Desynchronization Fix**: Added `key={message.approvalRequest.id}` to `StudioPermissionCard` in `studio-message-item.tsx` and reset resolution state on request changes, ensuring successive approval prompts (e.g. `package.json` followed by `pnpm-workspace.yaml`) mount interactive buttons rather than staying frozen in a resolved badge state.
-  - **SDK Scope Pass-Through**: Updated `useResolveApproval.ts` and `approvals.ts` SDK resource to pass `scope` (`once`, `session`, `permanent`, `deny`) in the resolve payload, ensuring "Allow for this Chat" and "Always Allow" properly propagate to `sessionGrants` and `.orchestrai/permissions.json`.
+  - **SDK Scope Pass-Through**: Updated `useResolveApproval.ts` and `approvals.ts` SDK resource to pass `scope` (`once`, `session`, `permanent`, `deny`) in the resolve payload, ensuring "Allow for this Chat" and "Always Allow" properly propagate to `sessionGrants` and `.orchestr-ai/permissions.json`.
   - **Session Grant Scope Resolution**: Passed `sessionId` (the conversation ID) from `live-execution.manager.ts` through `tool-approval-invoker.ts` into `createApprovalRequest` and `resolveApproval`, ensuring session-wide clearances match active conversation lookups across all turns.
   - **SSE Idle Timeout Prevention**: Embedded a 15-second heartbeat ping (`: ping\n\n`) into `attachExecutionSseStream` in `live-execution-broadcaster.ts` to prevent HTTP proxies and browsers from terminating open SSE connections during operator decision pauses.
   - **Read-File Prompt Confusion Elimination**: Removed ambiguous note from `read_file` header in `autonomous-agent-runner.ts` that erroneously caused LLMs to re-request already-read files.
@@ -233,7 +233,7 @@ Master architecture specification documented in [`master-architecture-plan.md`](
 - [x] Wire `OrchestrAIRuntime` DAG engine, state machine transitions, and Postgres checkpointer (`PoolDatabaseQueryRunner`)
 - [x] Implement deterministic execution state machine (`ExecutionStateMachine`) with strict `Enum.KEY` guards (`OrchestratorState`, `OrchestratorEventType`)
 - [x] Implement `GrpcExecutionService` implementing `@orchestr-ai/grpc` contracts; wire Gateway `ExecutionDispatcher` to delegate execution runs to Orchestrator via `GrpcClient`
-- [x] Stream DAG step events, state changes, and token deltas to Redis Pub/Sub channels (`orchestrai:realtime:execution:<id>`) via `OrchestratorRedisPublisher`
+- [x] Stream DAG step events, state changes, and token deltas to Redis Pub/Sub channels (`orchestr-ai:realtime:execution:<id>`) via `OrchestratorRedisPublisher`
 - [x] Zero hardcoded strings: Added `OrchestratorState`, `OrchestratorEventType`, `OrchestratorPubSubEventName`, `PlatformScope`, `PlatformCapabilitySlug`, `PlatformToolName` in shared enums; updated agent rule files (`AGENTS.md`, `.agents/AGENTS.md`, `00-core-invariants.md`, `coding-standards.md`) to mandate strict `Enum.KEY` usage.
 
 ### [x] Phase 3: Extract Control Plane Service (`apps/admin`)
@@ -557,7 +557,7 @@ Master architecture specification documented in [`master-architecture-plan.md`](
   - `usePlatformWelcome` & `StudioWelcome`: Dynamic greeting headline, subtitle, and starter suggestions from database.
   - `usePlatformBranding`, `SidebarNav`, & `PageShell`: Dynamic application name and version badge; dynamic root breadcrumb.
   - `useToolCategories` & `ToolsPageContent`: Purged static `CATEGORY_BLURBS` constant; queries database-driven category blurbs.
-  - `StudioWorkspaceSelector`: Removed hardcoded `orchestrai` fallback; dynamically reflects active workspace name or placeholder.
+  - `StudioWorkspaceSelector`: Removed hardcoded `orchestr-ai` fallback; dynamically reflects active workspace name or placeholder.
   - `workspace-slice.ts`: Dynamically resolves initial workspace directory from `process.env.WORKSPACE_ROOT` without static paths.
   - `stores/index.ts`: Dynamically configurable IndexedDB persistence store name (`process.env.NEXT_PUBLIC_STORE_NAME`).
 

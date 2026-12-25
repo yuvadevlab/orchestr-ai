@@ -22,9 +22,9 @@ export const GatewayConfigSchema = z.object({
   nodeEnv: z.enum(["development", "test", "production"]).default("development"),
 
   /** Static API key for machine-to-machine authentication */
-  gatewayApiKey: z.string().default("test-api-key-orchestrai-dev"),
+  gatewayApiKey: z.string().default("test-api-key-orchestr-ai-dev"),
   /** Secret key used to verify and sign JWT bearer tokens */
-  jwtSecret: z.string().default("orchestrai-super-secret-jwt-signing-key-32chars"),
+  jwtSecret: z.string().default("orchestr-ai-super-secret-jwt-signing-key-32chars"),
   /** Optional PostgreSQL connection string (defaults to local embedded store when omitted) */
   databaseUrl: z.string().optional(),
 

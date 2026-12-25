@@ -48,11 +48,11 @@ export const EXECUTION_LIMITS = {
  */
 export const QUEUE_NAMES = {
   /** Primary queue for agent executions */
-  AGENT_EXECUTION: "orchestrai-agent-execution",
+  AGENT_EXECUTION: "orchestr-ai-agent-execution",
   /** Queue for deferred or long-running tool calls */
-  TOOL_EXECUTION: "orchestrai-tool-execution",
+  TOOL_EXECUTION: "orchestr-ai-tool-execution",
   /** Dead-letter queue for exhausted retry attempts */
-  DEAD_LETTER: "orchestrai-dead-letter",
+  DEAD_LETTER: "orchestr-ai-dead-letter",
 } as const;
 
 /**
@@ -60,7 +60,7 @@ export const QUEUE_NAMES = {
  */
 export const PUBSUB_CHANNELS = {
   /** Execution lifecycle event stream */
-  EXECUTION_EVENTS: "orchestrai:events:execution",
+  EXECUTION_EVENTS: "orchestr-ai:events:execution",
   /** Realtime token stream channel prefix (appended with executionId) */
-  EXECUTION_STREAM_PREFIX: "orchestrai:stream:",
+  EXECUTION_STREAM_PREFIX: "orchestr-ai:stream:",
 } as const;

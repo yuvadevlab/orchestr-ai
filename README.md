@@ -61,7 +61,7 @@
 ## Monorepo Layout
 
 ```text
-orchestrai/
+orchestr-ai/
 ├── apps/                    # Deployable services, gateways, and sidecars
 │   ├── console/             # Operator Studio & Agent Cockpit (Next.js 15)
 │   ├── gateway/             # Primary Ingress API (REST, WebSocket, SSE)

@@ -8,6 +8,7 @@ import { Span } from "./span";
 import { type ISpan, SpanKind, StatusCode, type SpanAttributes } from "./span.types";
 import type { ISpanExporter } from "./span-exporter.interface";
 import { InMemorySpanExporter } from "./memory-exporter";
+import { APP_ID } from "@orchestr-ai/shared-types";
 
 export interface SpanOptions {
   kind?: SpanKind;
@@ -23,10 +24,7 @@ export class Tracer {
   private readonly exporter: ISpanExporter;
   private readonly serviceName: string;
 
-  constructor(
-    serviceName: string = "orchestrai",
-    exporter: ISpanExporter = new InMemorySpanExporter(),
-  ) {
+  constructor(serviceName: string = APP_ID, exporter: ISpanExporter = new InMemorySpanExporter()) {
     this.serviceName = serviceName;
     this.exporter = exporter;
   }

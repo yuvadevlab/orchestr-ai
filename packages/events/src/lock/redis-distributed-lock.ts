@@ -5,6 +5,7 @@
 
 import { Logger, loggerWithConfig } from "@yuva-devlab/logger";
 import type { Redis } from "ioredis";
+import { APP_ID } from "@orchestr-ai/shared-types";
 import type { IDistributedLock, LockHandle } from "./distributed-lock.interface";
 import { LockOptionsSchema, type LockOptions } from "./lock-options.schema";
 
@@ -43,11 +44,11 @@ export class RedisDistributedLock implements IDistributedLock {
    * Constructs a RedisDistributedLock instance.
    *
    * @param redis - Active ioredis client.
-   * @param keyPrefix - Namespace prefix for Redis lock keys (default "orchestrai:lock:").
+   * @param keyPrefix - Namespace prefix for Redis lock keys (defaults to the app ID lock namespace).
    */
   constructor(
     private readonly redis: Redis,
-    private readonly keyPrefix: string = "orchestrai:lock:",
+    private readonly keyPrefix: string = `${APP_ID}:lock:`,
   ) {}
 
   /**

@@ -5,6 +5,7 @@
  */
 
 import type { GatewayRequest, GatewayResponse } from "@/routes/http-types";
+import { APP_ID } from "@orchestr-ai/shared-types";
 import { sendJson } from "@/routes/http-helpers";
 import { AuthService } from "../services/auth.service";
 
@@ -23,7 +24,7 @@ export class AuthController {
       process.env.NEXT_PUBLIC_DEVLAB_PORTAL_WEB_URL ||
       "http://localhost:3000";
     sendJson(res, 200, {
-      ssoUrl: `${portalWebUrl}/login?app=orchestrai`,
+      ssoUrl: `${portalWebUrl}/login?app=${encodeURIComponent(APP_ID)}`,
       portalUrl: portalWebUrl,
     });
   }
@@ -65,7 +66,7 @@ export class AuthController {
       error: {
         code: "DEPRECATED_AUTH_METHOD",
         message: "Custom login is disabled. Please authenticate via DevLab Portal SSO.",
-        ssoUrl: `${portalWebUrl}/login?app=orchestrai`,
+        ssoUrl: `${portalWebUrl}/login?app=${encodeURIComponent(APP_ID)}`,
         requestId: req.context?.requestId,
       },
     });
@@ -83,7 +84,7 @@ export class AuthController {
       error: {
         code: "DEPRECATED_AUTH_METHOD",
         message: "Custom registration is disabled. Please register via DevLab Portal.",
-        registerUrl: `${portalWebUrl}/register?app=orchestrai`,
+        registerUrl: `${portalWebUrl}/register?app=${encodeURIComponent(APP_ID)}`,
         requestId: req.context?.requestId,
       },
     });
@@ -101,7 +102,7 @@ export class AuthController {
       error: {
         code: "DEPRECATED_AUTH_METHOD",
         message: "Password recovery is managed centrally via DevLab Portal.",
-        ssoUrl: `${portalWebUrl}/forgot-password?app=orchestrai`,
+        ssoUrl: `${portalWebUrl}/forgot-password?app=${encodeURIComponent(APP_ID)}`,
         requestId: req.context?.requestId,
       },
     });
@@ -119,7 +120,7 @@ export class AuthController {
       error: {
         code: "DEPRECATED_AUTH_METHOD",
         message: "Password reset is managed centrally via DevLab Portal.",
-        ssoUrl: `${portalWebUrl}/reset-password?app=orchestrai`,
+        ssoUrl: `${portalWebUrl}/reset-password?app=${encodeURIComponent(APP_ID)}`,
         requestId: req.context?.requestId,
       },
     });

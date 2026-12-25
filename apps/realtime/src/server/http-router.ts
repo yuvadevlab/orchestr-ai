@@ -5,6 +5,7 @@
 
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { Logger, loggerWithConfig, requestLogger } from "@yuva-devlab/logger";
+import { APP_ID } from "@orchestr-ai/shared-types";
 import { handleExecutionSseStream, handleGlobalSseStream } from "@/sse";
 import { LOCALHOST_ORIGIN_REGEX } from "@orchestr-ai/regex";
 import type { ConnectionRegistry } from "@/connection";
@@ -45,7 +46,7 @@ function handleHealth(res: ServerResponse, registry: ConnectionRegistry): void {
   res.end(
     JSON.stringify({
       status: "ok",
-      service: "orchestrai-realtime",
+      service: `${APP_ID}-realtime`,
       timestamp: new Date().toISOString(),
       connections: stats,
     }),

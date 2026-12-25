@@ -209,10 +209,10 @@ sequenceDiagram
 | :------------------ | :-------: | :----------------------------------------------------- | :-------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- |
 | **`devlab-portal`** |  Inbound  | Redis Pub/Sub (`devlab:killswitch:events`) & HTTP JWKS | `GET http://localhost:4000/api/v1/keys/verify` (Prod: `:4010`)        | Gateway validates API keys and enforces sub-1ms instant revocation when an administrator disables an enterprise key in Portal.                |
 | **`devlab-logs`**   | Outbound  | HTTP/2 POST / Kafka                                    | `POST http://localhost:4003/logs` (Prod: `:4013`)                     | Worker and Gateway stream all structured JSON logs, LLM token counts, tool invocation latency, and error traces to DevLab Logs.               |
-| **`incidentai`**    | Outbound  | HTTP POST Webhook                                      | `POST http://localhost:8001/api/v1/incidents/webhook` (Prod: `:8011`) | Worker dispatches runtime exceptions, sandbox crashes, and memory leaks to IncidentAI to trigger autonomous SRE root-cause diagnosis.         |
+| **`incident-ai`**   | Outbound  | HTTP POST Webhook                                      | `POST http://localhost:8001/api/v1/incidents/webhook` (Prod: `:8011`) | Worker dispatches runtime exceptions, sandbox crashes, and memory leaks to IncidentAI to trigger autonomous SRE root-cause diagnosis.         |
 | **`devlab-guard`**  |  Inbound  | Local CLI / Git Hook / CI                              | `uv run devlab-guard scan --path .`                                   | Scans all TypeScript and Python code before commit to strictly enforce the 250-line rule, zero raw string enums, and centralized regex rules. |
 | **`devlab-shared`** |  Static   | Internal npm Workspace (`@yuva-devlab/*`)              | Direct package import                                                 | Imports `@yuva-devlab/ui`, `@yuva-devlab/tokens`, `@yuva-devlab/resilience` (circuit breakers), and `@yuva-devlab/semantic-cache`.            |
-| **`finai`**         | Cross-App | REST HTTP API / gRPC                                   | `POST http://localhost:4001/api/v1/advisory/analyze` (Prod: `:4011`)  | Can invoke FinAI's pure financial engine for deterministic arithmetic calculations during complex portfolio or wealth management reasoning.   |
+| **`fin-ai`**        | Cross-App | REST HTTP API / gRPC                                   | `POST http://localhost:4001/api/v1/advisory/analyze` (Prod: `:4011`)  | Can invoke FinAI's pure financial engine for deterministic arithmetic calculations during complex portfolio or wealth management reasoning.   |
 
 ---
 
@@ -247,8 +247,8 @@ sequenceDiagram
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/yuvadevlab/orchestrai.git
-cd orchestrai
+git clone https://github.com/yuvadevlab/orchestr-ai.git
+cd orchestr-ai
 
 # 2. Install workspace dependencies
 pnpm install
@@ -269,20 +269,20 @@ pnpm typecheck
 
 ### 5.3 Complete Environment Variables Reference
 
-| Variable                 |  Type  |                            Default                             | Required | Description                                                                                |
-| :----------------------- | :----: | :------------------------------------------------------------: | :------: | :----------------------------------------------------------------------------------------- |
-| `PORT`                   | Number |                  `4002` (dev) / `4012` (prod)                  |   Yes    | Gateway API HTTP listening port.                                                           |
-| `DATABASE_URL`           | String |                               —                                |   Yes    | PostgreSQL connection string (`postgresql://postgres:postgres@localhost:5432/orchestrai`). |
-| `REDIS_URL`              | String |                    `redis://localhost:6379`                    |   Yes    | Redis connection string for BullMQ queues, caching, and kill-switch events.                |
-| `REALTIME_URL`           | String | `http://localhost:4022` (dev) / `http://localhost:4032` (prod) |   Yes    | Realtime SSE streaming rail service endpoint.                                              |
-| `WORKER_METRICS_URL`     | String | `http://localhost:4023` (dev) / `http://localhost:4033` (prod) |   Yes    | Distributed BullMQ worker pool metrics endpoint.                                           |
-| `INTELLIGENCE_URL`       | String |                    `http://localhost:8082`                     |   Yes    | Python LangGraph cognitive reasoning engine endpoint.                                      |
-| `CRAWLER_URL`            | String |                    `http://localhost:8083`                     |   Yes    | Headless Chromium web extraction engine endpoint.                                          |
-| `ADMIN_URL`              | String | `http://localhost:4025` (dev) / `http://localhost:4035` (prod) |   Yes    | Fastify internal admin control plane endpoint.                                             |
-| `ORCHESTRATOR_GRPC_URL`  | String |                       `localhost:50051`                        |   Yes    | gRPC binary DAG orchestrator endpoint.                                                     |
-| `DEVLAB_PORTAL_API_URL`  | String | `http://localhost:4000` (dev) / `http://localhost:4010` (prod) |   Yes    | DevLab Portal API URL for key validation and audit events.                                 |
-| `DEVLAB_LOGS_URL`        | String | `http://localhost:4003` (dev) / `http://localhost:4013` (prod) |   Yes    | DevLab Logs ingestion endpoint for structured streaming.                                   |
-| `INCIDENTAI_WEBHOOK_URL` | String |                    `http://localhost:8001`                     |    No    | IncidentAI webhook endpoint for automated crash reporting (prod: `:8011`).                 |
+| Variable                 |  Type  |                            Default                             | Required | Description                                                                                 |
+| :----------------------- | :----: | :------------------------------------------------------------: | :------: | :------------------------------------------------------------------------------------------ |
+| `PORT`                   | Number |                  `4002` (dev) / `4012` (prod)                  |   Yes    | Gateway API HTTP listening port.                                                            |
+| `DATABASE_URL`           | String |                               —                                |   Yes    | PostgreSQL connection string (`postgresql://postgres:postgres@localhost:5432/orchestr-ai`). |
+| `REDIS_URL`              | String |                    `redis://localhost:6379`                    |   Yes    | Redis connection string for BullMQ queues, caching, and kill-switch events.                 |
+| `REALTIME_URL`           | String | `http://localhost:4022` (dev) / `http://localhost:4032` (prod) |   Yes    | Realtime SSE streaming rail service endpoint.                                               |
+| `WORKER_METRICS_URL`     | String | `http://localhost:4023` (dev) / `http://localhost:4033` (prod) |   Yes    | Distributed BullMQ worker pool metrics endpoint.                                            |
+| `INTELLIGENCE_URL`       | String |                    `http://localhost:8082`                     |   Yes    | Python LangGraph cognitive reasoning engine endpoint.                                       |
+| `CRAWLER_URL`            | String |                    `http://localhost:8083`                     |   Yes    | Headless Chromium web extraction engine endpoint.                                           |
+| `ADMIN_URL`              | String | `http://localhost:4025` (dev) / `http://localhost:4035` (prod) |   Yes    | Fastify internal admin control plane endpoint.                                              |
+| `ORCHESTRATOR_GRPC_URL`  | String |                       `localhost:50051`                        |   Yes    | gRPC binary DAG orchestrator endpoint.                                                      |
+| `DEVLAB_PORTAL_API_URL`  | String | `http://localhost:4000` (dev) / `http://localhost:4010` (prod) |   Yes    | DevLab Portal API URL for key validation and audit events.                                  |
+| `DEVLAB_LOGS_URL`        | String | `http://localhost:4003` (dev) / `http://localhost:4013` (prod) |   Yes    | DevLab Logs ingestion endpoint for structured streaming.                                    |
+| `INCIDENTAI_WEBHOOK_URL` | String |                    `http://localhost:8001`                     |    No    | IncidentAI webhook endpoint for automated crash reporting (prod: `:8011`).                  |
 
 ### 5.4 Starting a Multi-Agent Swarm Session via API
 
@@ -310,7 +310,7 @@ curl -N -H "Accept: text/event-stream" \
 ### 5.6 Troubleshooting & Runbook Recipes
 
 - **Issue: Gateway returns 503 "Redis connection failed"**
-  - _Fix_: Verify Redis container is running: `docker ps | grep redis`. Check logs: `docker logs orchestrai-redis`.
+  - _Fix_: Verify Redis container is running: `docker ps | grep redis`. Check logs: `docker logs orchestr-ai-redis`.
 - **Issue: BullMQ workers not picking up tasks**
   - _Fix_: Inspect queue health: `curl http://localhost:4023/metrics`. Ensure Redis memory limits haven't triggered `OOM command not allowed`.
 - **Issue: Python Intelligence Engine fails to compile StateGraph**

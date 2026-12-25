@@ -20,7 +20,7 @@ export interface ToolExecutionWorkerConfig {
 }
 
 /**
- * Dedicated consumer for `orchestrai-tool-execution` queue.
+ * Dedicated consumer for `orchestr-ai-tool-execution` queue.
  */
 export class ToolExecutionWorker extends BaseWorker<
   ToolExecutionJobPayload,

@@ -166,7 +166,7 @@ Chronological log of architecture, engineering decisions, and completed mileston
   - `usePlatformWelcome` & `StudioWelcome`: Dynamic greeting headline, subtitle, and starter suggestions from database.
   - `usePlatformBranding`, `SidebarNav`, & `PageShell`: Dynamic application name and version badge; dynamic root breadcrumb.
   - `useToolCategories` & `ToolsPageContent`: Purged static `CATEGORY_BLURBS` constant; queries database-driven category blurbs.
-  - `StudioWorkspaceSelector`: Removed hardcoded `orchestrai` fallback; dynamically reflects active workspace name or placeholder.
+  - `StudioWorkspaceSelector`: Removed hardcoded `orchestr-ai` fallback; dynamically reflects active workspace name or placeholder.
   - `workspace-slice.ts`: Dynamically resolves initial workspace directory from `process.env.WORKSPACE_ROOT` without static paths.
   - `stores/index.ts`: Dynamically configurable IndexedDB persistence store name (`process.env.NEXT_PUBLIC_STORE_NAME`).
 
@@ -421,7 +421,7 @@ Chronological log of architecture, engineering decisions, and completed mileston
   - Bridges `@orchestr-ai/database` connection pool with runtime `PostgresCheckpointer` without leaky node-pg dependencies.
   - Safe transactional snapshotting of LangGraph / dag execution state per tick.
 - **Realtime Redis Publisher** (`apps/orchestrator/src/publisher/orchestrator-redis-publisher.ts`):
-  - Publishes typed `OrchestratorPubSubEventName` events to Redis Pub/Sub channels (`orchestrai:realtime:execution:<id>`).
+  - Publishes typed `OrchestratorPubSubEventName` events to Redis Pub/Sub channels (`orchestr-ai:realtime:execution:<id>`).
 
 #### DAG Execution Engine & gRPC Dispatch Service
 
@@ -584,13 +584,13 @@ Chronological log of architecture, engineering decisions, and completed mileston
 
 ### 1. Root Cause Analysis of "Stuck on Clearance Granted" in Multi-Turn Tool Loops
 
-- **Symptom**: User prompted agent to inspect `package.json` and `pnpm-workspace.yaml` in sibling `finai` repo. `package.json` read fine. For `pnpm-workspace.yaml`, clearance card appeared, user granted clearance (`once`), but Studio remained stuck with a spinning stop button and no stream.
+- **Symptom**: User prompted agent to inspect `package.json` and `pnpm-workspace.yaml` in sibling `fin-ai` repo. `package.json` read fine. For `pnpm-workspace.yaml`, clearance card appeared, user granted clearance (`once`), but Studio remained stuck with a spinning stop button and no stream.
 - **Root Causes Discovered**:
   1. **React State Desynchronization**: In `studio-message-item.tsx`, `<StudioPermissionCard request={message.approvalRequest} ... />` lacked a unique `key`. When the approval request changed between turns, React re-rendered the existing component whose internal `resolvedScope` state remained `"once"` from the previous turn, hiding the action buttons and freezing the UI in a resolved badge state.
   2. **SDK Scope Loss**: `useResolveApproval.ts` called `client.approvals.resolve(approvalId, { decision, reason })` without passing `scope`. The SDK resource interface `ResolveApprovalParams` also omitted `scope`. The Gateway consequently defaulted `scope` to `"once"`, preventing session-wide (`scope: "session"`) or permanent grants from persisting.
   3. **Session ID Desynchronization**: In `PermissionPolicyManager.createApprovalRequest`, `sessionId` was not captured on `ApprovalRequest`, causing session-scoped grants in `resolveApproval` to be keyed under `executionId` instead of `conversationId`, leading subsequent `checkPermission` calls in the turn loop to fail lookups.
   4. **SSE Idle Timeout During Approval Pauses**: HTTP proxies and browsers closed idle SSE streams when users paused on approval prompts. No keepalive bytes were emitted during the wait.
-  5. **Confusing LLM Prompt Injection**: `read_file` tool output contained `[NOTE: Belongs to "${repo}". If targeting another project (e.g. "finai"), use "../<project>/..."]`, which confused the LLM into making duplicate file read requests in turn 3.
+  5. **Confusing LLM Prompt Injection**: `read_file` tool output contained `[NOTE: Belongs to "${repo}". If targeting another project (e.g. "fin-ai"), use "../<project>/..."]`, which confused the LLM into making duplicate file read requests in turn 3.
 
 ### 2. Engineering Changes Made
 
@@ -646,7 +646,7 @@ Chronological log of architecture, engineering decisions, and completed mileston
 
 - **Prisma Schema & Migration**:
   - Created declarative `schema.prisma` with 15 production models (`tenants`, `users`, `agents`, `executions`, `execution_steps`, `tool_calls`, `conversations`, `messages`, `memory_items`, `documents`, `document_chunks`, `approvals`, `checkpoints`, `outbox`, and `_prisma_migrations`).
-  - Applied initial migration `20260923083922_init` to native local PostgreSQL (`orchestrai_dev`).
+  - Applied initial migration `20260923083922_init` to native local PostgreSQL (`orchestr-ai_dev`).
 - **Connection & Pooling**:
   - `client.ts` — Singleton Prisma Client using `@prisma/adapter-pg` driver adapter.
   - `pool.ts` — Native `pg.Pool` connection manager with timeout limits and graceful shutdown.
@@ -661,9 +661,9 @@ Chronological log of architecture, engineering decisions, and completed mileston
 
 - **Eliminated Container Dependencies**:
   - Removed all `docker-compose` files and legacy `infrastructure/` directory.
-  - Supported native local PostgreSQL on port `5432` (`postgresql://yuvarajpattabi:Yuva1213@localhost:5432/orchestrai_dev?schema=public`).
+  - Supported native local PostgreSQL on port `5432` (`postgresql://yuvarajpattabi:Yuva1213@localhost:5432/orchestr-ai_dev?schema=public`).
 - **Zero-Docker Embedded Fallback**:
-  - `local-store.ts` — Zero-docker embedded storage engine (`.data/orchestrai-local-store.json`) with file persistence and atomic reads/writes for offline development.
+  - `local-store.ts` — Zero-docker embedded storage engine (`.data/orchestr-ai-local-store.json`) with file persistence and atomic reads/writes for offline development.
   - In-memory event bus fallbacks across `apps/realtime` and `apps/worker` when Redis is absent.
 - **Secure Authentication & Zero-Seed Data**:
   - Completely removed hardcoded seed data, demo credentials, and default accounts.
@@ -726,7 +726,7 @@ Chronological log of architecture, engineering decisions, and completed mileston
 ### 2. Multi-Workspace HITL Security Perimeter
 
 - Enhanced `PermissionPolicyManager` (`permission-policy.manager.ts`) to manage 4-level capability scopes (`once`, `session`, `permanent`, `deny`).
-- Decomposed persistent permissions storage into `permission-storage.ts` using `.orchestrai/permissions.json`.
+- Decomposed persistent permissions storage into `permission-storage.ts` using `.orchestr-ai/permissions.json`.
 - Fixed bash shell authorization evaluation and child process working directory anchoring for external repositories.
 
 ### 3. PostgreSQL Conversation & Message Persistence
@@ -763,7 +763,7 @@ Chronological log of architecture, engineering decisions, and completed mileston
 ### 1. Centralized Feedback Tokens in `@yuva-devlab/ui`
 
 - **Design System Extraction**:
-  - Recorded exact feedback tokens in `packages/ui/src/styles/themes/orchestrai.css`: `success` (`oklch(74% 0.14 160)` / `#47c58c`), `destructive` (`oklch(68% 0.18 25)` / `#f3625d`), `warning` (`oklch(81% 0.14 80)` / `#f0b648`), `info` (`oklch(72% 0.12 255)` / `#6fa7ee`).
+  - Recorded exact feedback tokens in `packages/ui/src/styles/themes/orchestr-ai.css`: `success` (`oklch(74% 0.14 160)` / `#47c58c`), `destructive` (`oklch(68% 0.18 25)` / `#f3625d`), `warning` (`oklch(81% 0.14 80)` / `#f0b648`), `info` (`oklch(72% 0.12 255)` / `#6fa7ee`).
   - Added Sonner toast semantic feedback styles to `packages/ui/src/styles/preset.css` and `styles.css`.
   - Added and exported `StatusBadge` directly from `@yuva-devlab/ui`.
   - Removed all hardcoded status color overrides from `apps/console/src/app/globals.css`.
@@ -772,7 +772,7 @@ Chronological log of architecture, engineering decisions, and completed mileston
 
 - **Removed Static Metrics**:
   - Dropped hardcoded `calls` and `avgLatency` (`120ms`) metrics from tool cards.
-  - Dynamically grouped tools into category sections matching `orchestrai-src`: `Web & Search`, `Documents & Data`, `Computation & APIs`, `Filesystem`.
+  - Dynamically grouped tools into category sections matching `orchestr-ai-src`: `Web & Search`, `Documents & Data`, `Computation & APIs`, `Filesystem`.
 - **Capability Cards with Interactive Toggle**:
   - Added interactive `<Switch checked={tool.isEnabled} />` connected to live gateway mutation (`PUT /api/v1/tools/:id`) with `toast.promise`.
   - Rendered permission badge (`Auto-run`, `Ask first`) and containment badge (`Network read`, `Read only`, `Workspace write`, `Ephemeral VM`).
@@ -803,7 +803,7 @@ Chronological log of architecture, engineering decisions, and completed mileston
 ### 5. PostgreSQL `agents.mode` Lowercase Snake_case Normalization
 
 - **Database Enum Normalization**:
-  - Renamed PostgreSQL `AgentMode` enum values in `orchestrai_dev` to lowercase: `'chat'`, `'plan'`, `'act'`, `'auto'`.
+  - Renamed PostgreSQL `AgentMode` enum values in `orchestr-ai_dev` to lowercase: `'chat'`, `'plan'`, `'act'`, `'auto'`.
   - Updated all existing rows in `agents` table to lowercase snake_case (`auto`, `plan`, `act`).
 - **Prisma Schema & Domain Contracts**:
   - Updated `enum AgentMode` in `packages/database/prisma/schema.prisma` to lowercase (`chat`, `plan`, `act`, `auto`) and regenerated Prisma client.
@@ -907,7 +907,7 @@ Chronological log of architecture, engineering decisions, and completed mileston
 ### 2. Implementation Deliverables
 
 - **Realtime Redis Pub/Sub Event Backbone**:
-  - `apps/gateway/src/services/live-execution-redis-publisher.ts`: Broadcasts live LLM generation deltas, tool executions, artifacts, and approval requests to Redis channel `orchestrai:realtime:execution:<executionId>`.
+  - `apps/gateway/src/services/live-execution-redis-publisher.ts`: Broadcasts live LLM generation deltas, tool executions, artifacts, and approval requests to Redis channel `orchestr-ai:realtime:execution:<executionId>`.
   - `apps/realtime`: Listens to Redis Pub/Sub patterns and fans out Server-Sent Events (SSE) and WebSockets to connected Console and SDK listeners.
 - **BullMQ Background Worker Offloading**:
   - `apps/gateway/src/services/agent-execution-queue.producer.ts`: Enqueues asynchronous agent tasks via `AgentExecutionProducer` into BullMQ.
@@ -1102,7 +1102,7 @@ Chronological log of architecture, engineering decisions, and completed mileston
 - **Safe Process Termination & Timeout Handling**:
   - `packages/tools/src/builtins/system/bash.tool.ts`: Hardened execution callback to handle timeouts and signal terminations gracefully. Returns standard POSIX exit code 124 on timeout instead of unhandled promise rejection.
 - **Autonomous Prompt Search Guidance**:
-  - `packages/prompts/src/system/autonomous-tools.prompt.ts`: Instructed agents to always exclude `node_modules` and `.git` during shell searches and to look in sibling directories (`../<project-name>`) when searching for external projects or repositories like `finai`.
+  - `packages/prompts/src/system/autonomous-tools.prompt.ts`: Instructed agents to always exclude `node_modules` and `.git` during shell searches and to look in sibling directories (`../<project-name>`) when searching for external projects or repositories like `fin-ai`.
 
 ### 3. Invariant & Quality Gate Verification
 
@@ -1118,35 +1118,35 @@ Chronological log of architecture, engineering decisions, and completed mileston
 
 - User encountered:
   1. The AI was sometimes asking for permission and sometimes not.
-  2. Even though the user asked for files from external projects (e.g. `finai/package.json`), the AI read `package.json` from the active repository (`orchestrai`) without requesting clearance and hallucinated that it was the `finai` project.
+  2. Even though the user asked for files from external projects (e.g. `fin-ai/package.json`), the AI read `package.json` from the active repository (`orchestr-ai`) without requesting clearance and hallucinated that it was the `fin-ai` project.
 
 ### 2. Root Cause Analysis
 
 1. **Bare Relative Path Ambiguity**:
-   - The agent was not informed of its active repository identity (`orchestrai`).
-   - When the user requested "Access finai package.json", the agent blindly emitted `{"tool": "read_file", "args": {"path": "package.json"}}` based on prompt template examples.
-   - Because `"package.json"` was resolved relative to `workspaceRoot` (`orchestrai`), it fell inside the trusted root; `checkPermission` marked it `allowed: true` and skipped HITL clearance.
+   - The agent was not informed of its active repository identity (`orchestr-ai`).
+   - When the user requested "Access fin-ai package.json", the agent blindly emitted `{"tool": "read_file", "args": {"path": "package.json"}}` based on prompt template examples.
+   - Because `"package.json"` was resolved relative to `workspaceRoot` (`orchestr-ai`), it fell inside the trusted root; `checkPermission` marked it `allowed: true` and skipped HITL clearance.
 2. **Missing Workspace & Sibling Awareness in System Prompt**:
-   - The system prompt did not inform the model of the active repository name or that sibling projects (such as `finai`, `devlab-shared`, etc.) live in the parent directory (`../<repo>`).
+   - The system prompt did not inform the model of the active repository name or that sibling projects (such as `fin-ai`, `devlab-shared`, etc.) live in the parent directory (`../<repo>`).
 3. **Missing Tool Output Provenance**:
    - `read_file` only returned raw file content, giving the LLM no feedback on which directory on disk was actually read, causing it to assume the output matched the user's intended project.
 4. **Candidate Path Resolution Limitation**:
-   - If the agent passed `path: "finai/package.json"`, it attempted to resolve inside `orchestrai/finai/` (which did not exist) rather than recognizing `finai` as a sibling project in `../finai/`.
+   - If the agent passed `path: "fin-ai/package.json"`, it attempted to resolve inside `orchestr-ai/fin-ai/` (which did not exist) rather than recognizing `fin-ai` as a sibling project in `../fin-ai/`.
 
 ### 3. Implementation Deliverables
 
 - **Active Workspace & Sibling Project Discovery**:
   - `apps/gateway/src/services/live-message-history.ts`:
-    - Added `getWorkspaceContext()` to dynamically inject the active repository name (`orchestrai`), path, and all discovered sibling repositories (`finai`, `devlab-shared`, etc.) into the system prompt.
+    - Added `getWorkspaceContext()` to dynamically inject the active repository name (`orchestr-ai`), path, and all discovered sibling repositories (`fin-ai`, `devlab-shared`, etc.) into the system prompt.
     - Explicitly instructed the model that external projects require `../<project>/<file>` or `<project>/<file>` paths and will pause for operator clearance.
 - **Smart Sibling Project Candidate Resolution**:
   - `packages/tools/src/security/path-sanitizer.ts` & `apps/gateway/src/services/permission-policy.manager.ts`:
     - When a candidate path does not exist in `workspaceRoot`, checks whether it targets a sibling directory in `path.dirname(workspaceRoot)`.
-    - If it matches a sibling project (e.g. `finai/package.json`), resolves it to `../finai/package.json`.
+    - If it matches a sibling project (e.g. `fin-ai/package.json`), resolves it to `../fin-ai/package.json`.
     - Because the path is outside `workspaceRoot`, `checkPermission` marks `allowed: false` and triggers the interactive HITL clearance card (`StudioPermissionCard`).
 - **Filesystem Provenance Headers in Tool Execution**:
   - `packages/tools/src/builtins/filesystem/read-file.tool.ts`: Added `resolvedPath` to `ReadFileOutput`.
-  - `apps/gateway/src/services/autonomous-agent-runner.ts`: Prepended explicit provenance headers to `read_file` output showing the workspace origin, absolute path, and a note cautioning the model if the file belongs to `orchestrai` while searching for an external project.
+  - `apps/gateway/src/services/autonomous-agent-runner.ts`: Prepended explicit provenance headers to `read_file` output showing the workspace origin, absolute path, and a note cautioning the model if the file belongs to `orchestr-ai` while searching for an external project.
 - **Modular Grant Storage**:
   - `apps/gateway/src/services/permission-storage.ts`: Extracted `applyGrant()` helper to reduce lines in `permission-policy.manager.ts` (keeping both files < 235 lines).
 
@@ -1241,12 +1241,12 @@ Chronological log of architecture, engineering decisions, and completed mileston
 ### 6. SQL Query Centralization & Canonical Domain Enums
 
 - **Raw SQL Query Centralization**:
-  - Extracted raw SQL queries from [`postgres-approval-storage.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestrai/packages/runtime/src/hitl/storage/postgres-approval-storage.ts) into dedicated [`postgres-approval-queries.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestrai/packages/runtime/src/hitl/storage/postgres-approval-queries.ts) (`APPROVAL_SQL_QUERIES`: `CREATE_TICKET`, `GET_TICKET_BY_ID`, `LIST_PENDING`, `RESOLVE_TICKET`, `EXPIRE_STALE_TICKETS`).
-  - Extracted raw SQL queries from [`postgres-checkpointer.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestrai/packages/runtime/src/checkpoint/postgres-checkpointer.ts) into dedicated [`postgres-checkpoint-queries.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestrai/packages/runtime/src/checkpoint/postgres-checkpoint-queries.ts) (`CHECKPOINT_SQL_QUERIES`: `UPSERT_CHECKPOINT`, `LOAD_LATEST`, `LOAD_BY_ID`, `LIST_BY_EXECUTION`, `DELETE_AFTER_STEP`, `PRUNE_CHECKPOINTS`).
-  - Extracted database ping query `HEALTH_PING_SQL` in [`packages/database/src/health.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestrai/packages/database/src/health.ts).
-  - Extracted `TRANSACTION_SQL` (`BEGIN`, `COMMIT`, `ROLLBACK`) across [`packages/database/src/query.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestrai/packages/database/src/query.ts) and [`apps/gateway/src/db/pool.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestrai/apps/gateway/src/db/pool.ts).
+  - Extracted raw SQL queries from [`postgres-approval-storage.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestr-ai/packages/runtime/src/hitl/storage/postgres-approval-storage.ts) into dedicated [`postgres-approval-queries.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestr-ai/packages/runtime/src/hitl/storage/postgres-approval-queries.ts) (`APPROVAL_SQL_QUERIES`: `CREATE_TICKET`, `GET_TICKET_BY_ID`, `LIST_PENDING`, `RESOLVE_TICKET`, `EXPIRE_STALE_TICKETS`).
+  - Extracted raw SQL queries from [`postgres-checkpointer.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestr-ai/packages/runtime/src/checkpoint/postgres-checkpointer.ts) into dedicated [`postgres-checkpoint-queries.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestr-ai/packages/runtime/src/checkpoint/postgres-checkpoint-queries.ts) (`CHECKPOINT_SQL_QUERIES`: `UPSERT_CHECKPOINT`, `LOAD_LATEST`, `LOAD_BY_ID`, `LIST_BY_EXECUTION`, `DELETE_AFTER_STEP`, `PRUNE_CHECKPOINTS`).
+  - Extracted database ping query `HEALTH_PING_SQL` in [`packages/database/src/health.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestr-ai/packages/database/src/health.ts).
+  - Extracted `TRANSACTION_SQL` (`BEGIN`, `COMMIT`, `ROLLBACK`) across [`packages/database/src/query.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestr-ai/packages/database/src/query.ts) and [`apps/gateway/src/db/pool.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestr-ai/apps/gateway/src/db/pool.ts).
 - **Loose String Unions Standardized to Canonical Enums**:
-  - `CoworkMode`: `CHAT`, `PLAN`, `ACT`, `AUTO`, `AUTONOMOUS`, `RESEARCH`, `PLAN_EXECUTE`, `DIRECT` in [`studio.enums.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestrai/packages/shared-types/src/enums/studio.enums.ts).
+  - `CoworkMode`: `CHAT`, `PLAN`, `ACT`, `AUTO`, `AUTONOMOUS`, `RESEARCH`, `PLAN_EXECUTE`, `DIRECT` in [`studio.enums.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestr-ai/packages/shared-types/src/enums/studio.enums.ts).
   - `StudioEventType`: `THINK`, `PLAN`, `SEARCH`, `WEB`, `FILE`, `DATABASE`, `DELEGATE`, `MODEL`, `TOOL`, `APPROVAL`, `RAG`, `CODE`.
   - `PlanStepStatus`: `PENDING`, `RUNNING`, `COMPLETED`, `FAILED`.
   - `ArtifactType`: `DOCUMENT`, `CODE`, `TERMINAL`, `SEARCH`, `DATA`.
@@ -1325,12 +1325,12 @@ Chronological log of architecture, engineering decisions, and completed mileston
 - **Centralized Pattern Extraction**:
   - Created `@orchestr-ai/regex` package providing canonical regular expressions and validation helpers across the entire monorepo.
   - Submodules:
-    - [`uuid.regex.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestrai/packages/regex/src/uuid.regex.ts): Canonical `UUID_REGEX` supporting versions 1-5 and `isUuid(value)` predicate.
-    - [`mode.regex.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestrai/packages/regex/src/mode.regex.ts): Heuristic mode triggers `PLAN_PATTERNS`, `ACT_PATTERNS`, and `CHAT_PATTERNS`.
-    - [`security.regex.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestrai/packages/regex/src/security.regex.ts): `SECRET_REDACTION_PATTERNS` (Bearer tokens, API keys, private keys), `CRITICAL_CREDENTIAL_PATTERns`, `SECRET_CONFIG_PATTERNS`.
-    - [`network.regex.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestrai/packages/regex/src/network.regex.ts): `BLOCKED_IP_PATTERNS` (SSRF loopback/private range protection), `LOCALHOST_ORIGIN_REGEX`, `IPV4_REGEX`.
-    - [`uri.regex.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestrai/packages/regex/src/uri.regex.ts): `CANONICAL_URI_REGEX`, `FILE_PROTOCOL_REGEX`, `POSTGRES_PROTOCOL_REGEX`, `REALTIME_CHANNEL_PREFIX_REGEX`, `TOOL_NAME_REGEX`.
-    - [`text.regex.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestrai/packages/regex/src/text.regex.ts): `EMBEDDING_ARRAY_REGEX`, `MARKDOWN_HEADING_REGEX`, `LEADING_TRAILING_DASH_REGEX`, `ALPHANUMERIC_START_REGEX`, `WORD_SPLIT_REGEX`.
+    - [`uuid.regex.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestr-ai/packages/regex/src/uuid.regex.ts): Canonical `UUID_REGEX` supporting versions 1-5 and `isUuid(value)` predicate.
+    - [`mode.regex.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestr-ai/packages/regex/src/mode.regex.ts): Heuristic mode triggers `PLAN_PATTERNS`, `ACT_PATTERNS`, and `CHAT_PATTERNS`.
+    - [`security.regex.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestr-ai/packages/regex/src/security.regex.ts): `SECRET_REDACTION_PATTERNS` (Bearer tokens, API keys, private keys), `CRITICAL_CREDENTIAL_PATTERns`, `SECRET_CONFIG_PATTERNS`.
+    - [`network.regex.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestr-ai/packages/regex/src/network.regex.ts): `BLOCKED_IP_PATTERNS` (SSRF loopback/private range protection), `LOCALHOST_ORIGIN_REGEX`, `IPV4_REGEX`.
+    - [`uri.regex.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestr-ai/packages/regex/src/uri.regex.ts): `CANONICAL_URI_REGEX`, `FILE_PROTOCOL_REGEX`, `POSTGRES_PROTOCOL_REGEX`, `REALTIME_CHANNEL_PREFIX_REGEX`, `TOOL_NAME_REGEX`.
+    - [`text.regex.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestr-ai/packages/regex/src/text.regex.ts): `EMBEDDING_ARRAY_REGEX`, `MARKDOWN_HEADING_REGEX`, `LEADING_TRAILING_DASH_REGEX`, `ALPHANUMERIC_START_REGEX`, `WORD_SPLIT_REGEX`.
 - **Consumer Migration**:
   - Replaced ad-hoc and duplicate regex definitions in `@orchestr-ai/agent`, `@orchestr-ai/memory`, `@orchestr-ai/rag`, `@orchestr-ai/tools`, `apps/gateway`, `apps/realtime`, and `apps/console`.
   - Maintained `@orchestr-ai/core` zero internal workspace dependency invariant.
@@ -1338,8 +1338,8 @@ Chronological log of architecture, engineering decisions, and completed mileston
 ### 2. Centralized Platform Rules & Mode Prompts (`packages/prompts/`)
 
 - **Single Source of Truth for Prompts**:
-  - Created [`modes.prompt.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestrai/packages/prompts/src/system/modes.prompt.ts) providing canonical `CHAT_MODE_SYSTEM_PROMPT`, `PLAN_MODE_SYSTEM_PROMPT`, `ACT_MODE_SYSTEM_PROMPT`, `AUTO_MODE_SYSTEM_PROMPT`, and `MODE_PROMPT_REGISTRY`.
-  - Created [`rules.prompt.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestrai/packages/prompts/src/system/rules.prompt.ts) defining canonical `CORE_PLATFORM_RULES_PROMPT` and `COMPACT_PLATFORM_RULES_PROMPT`.
+  - Created [`modes.prompt.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestr-ai/packages/prompts/src/system/modes.prompt.ts) providing canonical `CHAT_MODE_SYSTEM_PROMPT`, `PLAN_MODE_SYSTEM_PROMPT`, `ACT_MODE_SYSTEM_PROMPT`, `AUTO_MODE_SYSTEM_PROMPT`, and `MODE_PROMPT_REGISTRY`.
+  - Created [`rules.prompt.ts`](file:///Users/yuvarajpattabi/Yuva/yuva-devlab/Repos/orchestr-ai/packages/prompts/src/system/rules.prompt.ts) defining canonical `CORE_PLATFORM_RULES_PROMPT` and `COMPACT_PLATFORM_RULES_PROMPT`.
   - Refactored `ChatModeStrategy`, `PlanModeStrategy`, `ActModeStrategy`, and `AutoModeStrategy` in `@orchestr-ai/agent` to source prompt definitions directly from `@orchestr-ai/prompts`.
 
 ### 3. Automatic Rule Adoption & Mode Selection Engine
@@ -1499,12 +1499,12 @@ Chronological log of architecture, engineering decisions, and completed mileston
   - Upgraded `apps/gateway` to directly depend on `@yuva-devlab/billing`, `@yuva-devlab/resilience`, and `@yuva-devlab/semantic-cache`.
   - Preserved domain-specific swarm packages (`@orchestr-ai/events`, `@orchestr-ai/models`, `@orchestr-ai/rag`, `@orchestr-ai/tools`) as first-class citizens.
 - **Verification**:
-  - `pnpm typecheck` in `orchestrai`: 42/42 tasks passed (FULL TURBO, 0 errors).
+  - `pnpm typecheck` in `orchestr-ai`: 42/42 tasks passed (FULL TURBO, 0 errors).
 
 ### 3. Downstream Consumer Alignment (FinAI)
 
-- **AI Client Delegation**: `@finai/ai-engine` now delegates LLM requests to canonical `@yuva-devlab/ai-client` adapters via `DevLabChatModel`.
-- **Universal Tools**: `@finai/api` tool factory exposes `defineUniversalTool` from `@yuva-devlab/agent-core`.
-- **Auth Provider**: `@finai/web` layout wrapped with `<DevLabAuthProvider appId="finai">`.
+- **AI Client Delegation**: `@fin-ai/ai-engine` now delegates LLM requests to canonical `@yuva-devlab/ai-client` adapters via `DevLabChatModel`.
+- **Universal Tools**: `@fin-ai/api` tool factory exposes `defineUniversalTool` from `@yuva-devlab/agent-core`.
+- **Auth Provider**: `@fin-ai/web` layout wrapped with `<DevLabAuthProvider appId="fin-ai">`.
 - **Verification**:
-  - `pnpm typecheck` in `finai`: 14/14 tasks passed (0 errors).
+  - `pnpm typecheck` in `fin-ai`: 14/14 tasks passed (0 errors).

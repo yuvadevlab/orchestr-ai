@@ -1,5 +1,5 @@
 ---
-name: orchestrai-context
+name: orchestr-ai-context
 description: Core context, architecture map, operational guidelines, and universal invariants for developing on the OrchestrAI platform.
 ---
 

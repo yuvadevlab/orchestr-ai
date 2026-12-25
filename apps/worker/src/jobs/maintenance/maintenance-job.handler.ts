@@ -53,7 +53,7 @@ export async function handleMaintenanceJob(rawPayload: unknown): Promise<Mainten
     switch (payload.taskType) {
       case "dlq_inspection":
         itemsProcessed = 0;
-        details.inspectedQueue = payload.targetQueue ?? "orchestrai-dead-letter";
+        details.inspectedQueue = payload.targetQueue ?? "orchestr-ai-dead-letter";
         details.poisonedJobsFound = 0;
         break;
       case "stale_cleanup":

@@ -74,7 +74,7 @@ export class RedisEventPublisherAdapter implements IEventPublisher {
     if (!this.redisClient || !this.isConnected) return;
 
     try {
-      const channel = `orchestrai:exec:${executionId}`;
+      const channel = `orchestr-ai:exec:${executionId}`;
       const payload = {
         event: envelope.event,
         data: envelope.data,

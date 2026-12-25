@@ -31,7 +31,7 @@ export function findNearestProjectRoot(targetPath: string): string {
 }
 
 /**
- * Loads permanent trusted workspaces array from .orchestrai/permissions.json.
+ * Loads permanent trusted workspaces array from .orchestr-ai/permissions.json.
  */
 export function loadPermanentPermissions(configPath: string): Set<string> {
   const grants = new Set<string>();
@@ -52,7 +52,7 @@ export function loadPermanentPermissions(configPath: string): Set<string> {
 }
 
 /**
- * Persists permanent trusted workspaces array to .orchestrai/permissions.json.
+ * Persists permanent trusted workspaces array to .orchestr-ai/permissions.json.
  */
 export function savePermanentPermissions(configPath: string, grants: Set<string>): void {
   try {

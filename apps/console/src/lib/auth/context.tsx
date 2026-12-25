@@ -18,7 +18,7 @@ import { useRouter } from "next/navigation";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "@orchestr-ai/ui";
 import { DevLabAuthProvider } from "@yuva-devlab/auth-client";
-import { DEVLAB_PORTAL_ROUTES } from "@/lib/routes";
+import { APP_ID, DEVLAB_PORTAL_ROUTES } from "@/lib/routes";
 import { isJwtExpired } from "@/lib/jwt";
 import { UI_COPY } from "@/lib/ui-copy";
 import {
@@ -46,7 +46,7 @@ export interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
-const BROADCAST_CHANNEL = "orchestrai_auth_sync";
+const BROADCAST_CHANNEL = `${APP_ID}_auth_sync`;
 
 /**
  * Enterprise React Authentication Provider.
@@ -166,7 +166,7 @@ export function AuthProvider({ children }: { children: ReactNode }): React.JSX.E
 
   return (
     <DevLabAuthProvider
-      appId="orchestrai"
+      appId={APP_ID}
       gatewayUrl={process.env.NEXT_PUBLIC_DEVLAB_PORTAL_API_URL}
       portalUrl={process.env.NEXT_PUBLIC_DEVLAB_PORTAL_WEB_URL}
     >

@@ -7,7 +7,7 @@ A definitive architectural blueprint and execution walkthrough for the OrchestrA
 ## 1. Monorepo Component Tree
 
 ```text
-orchestrai/
+orchestr-ai/
 ├── apps/                                   # Deployable Applications & Services
 │   ├── console/         (Port 3002)        │ Next.js 15 Operator Studio & Agent Cockpit
 │   ├── gateway/         (Port 4022)        │ Primary Ingress API (REST, WebSocket, SSE)

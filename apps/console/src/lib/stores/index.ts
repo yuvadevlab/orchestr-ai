@@ -44,7 +44,7 @@ export const useConsoleStore = create<ConsoleStoreState>()(
     {
       name:
         (typeof process !== "undefined" && process.env?.NEXT_PUBLIC_STORE_NAME) ||
-        "orchestrai-console-store",
+        "orchestr-ai-console-store",
       storage: createJSONStorage(() => indexedDbStorage),
       // Persist durable conversation state and workspace history across reloads
       partialize: (state) => ({

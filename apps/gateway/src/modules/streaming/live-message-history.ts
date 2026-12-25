@@ -62,7 +62,7 @@ function getWorkspaceContext(): string {
 Current Environment & Workspace Context:
 - Active Workspace: "${repoName}" (${root})
 - Sibling Repositories in "${parentDir}": ${siblingsText}
-- When the user asks to access or inspect another repository (e.g. "finai"), DO NOT read files from the current "${repoName}" workspace! You MUST specify the external path: "../<repo-name>/<file>" or "<repo-name>/<file>".
+- When the user asks to access or inspect another repository (e.g. "fin-ai"), DO NOT read files from the current "${repoName}" workspace! You MUST specify the external path: "../<repo-name>/<file>" or "<repo-name>/<file>".
 - Accessing external projects outside "${repoName}" will automatically request interactive human operator clearance.
 - NEVER claim that files in the current "${repoName}" workspace belong to another repository.
 `.trim();

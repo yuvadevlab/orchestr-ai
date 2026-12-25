@@ -5,6 +5,7 @@
  */
 
 import { InMemorySpanExporter, Tracer } from "@orchestr-ai/observability";
+import { APP_ID } from "@orchestr-ai/shared-types";
 
 export interface SerializedSpan {
   id: string;
@@ -25,7 +26,7 @@ export class TraceService {
   public readonly tracer: Tracer;
 
   constructor() {
-    this.tracer = new Tracer("orchestrai-gateway", this.exporter);
+    this.tracer = new Tracer(`${APP_ID}-gateway`, this.exporter);
   }
 
   /**

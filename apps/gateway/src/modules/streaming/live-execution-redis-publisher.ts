@@ -71,7 +71,7 @@ class LiveExecutionRedisPublisher {
 
   /**
    * Publishes an event to the execution's dedicated Redis Pub/Sub channel.
-   * Channel convention: `orchestrai:realtime:execution:<executionId>`
+   * Channel convention: `orchestr-ai:realtime:execution:<executionId>`
    *
    * @param executionId - Execution run identifier
    * @param event - Event name (e.g. 'chunk', 'artifact', 'done')
@@ -82,7 +82,7 @@ class LiveExecutionRedisPublisher {
       return;
     }
 
-    const channel = `orchestrai:realtime:execution:${executionId}`;
+    const channel = `orchestr-ai:realtime:execution:${executionId}`;
     const payload: RedisExecutionEvent = {
       event,
       data,

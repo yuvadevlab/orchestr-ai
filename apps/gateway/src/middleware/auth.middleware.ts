@@ -6,6 +6,7 @@
 
 import { Logger, loggerWithConfig } from "@yuva-devlab/logger";
 import { M2mApiKeyValidator } from "@yuva-devlab/auth-server";
+import { APP_ID } from "@orchestr-ai/shared-types";
 import type { GatewayRequest, GatewayResponse } from "@/routes";
 import type { GatewayConfig } from "@/config";
 import { AuthService } from "@/modules/auth";
@@ -69,14 +70,14 @@ export async function authenticateRequest(
         if (validated.valid) {
           const scopes = (validated.scopes as string[]) || [];
           const hasAccess =
-            validated.appId === "orchestrai" ||
+            validated.appId === APP_ID ||
             scopes.includes("*") ||
-            scopes.includes("orchestrai") ||
-            scopes.includes("orchestrai:*") ||
-            validated.appId === "incidentai";
+            scopes.includes(APP_ID) ||
+            scopes.includes(`${APP_ID}:*`) ||
+            validated.appId === "incident-ai";
 
           if (!hasAccess) {
-            logger.warn("[Auth] M2M API Key rejected: insufficient scope for orchestrai", {
+            logger.warn("[Auth] M2M API Key rejected: insufficient scope for orchestr-ai", {
               appId: validated.appId,
               scopes,
             });

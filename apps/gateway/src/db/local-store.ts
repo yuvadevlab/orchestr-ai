@@ -34,7 +34,7 @@ export interface LocalDatabaseState {
 }
 
 const DATA_DIR = join(process.cwd(), ".data");
-const STORE_PATH = join(DATA_DIR, "orchestrai-local-store.json");
+const STORE_PATH = join(DATA_DIR, "orchestr-ai-local-store.json");
 
 /**
  * Singleton Local Store providing zero-docker embedded storage with JSON file persistence.

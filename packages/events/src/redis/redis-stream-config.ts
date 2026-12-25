@@ -4,13 +4,14 @@
  */
 
 import { z } from "zod";
+import { APP_ID } from "@orchestr-ai/shared-types";
 
 /**
  * Configuration options for Redis Stream publisher.
  */
 export const RedisStreamPublisherConfigSchema = z.object({
-  /** Primary Redis stream key name (defaults to "orchestrai:events:stream") */
-  streamKey: z.string().default("orchestrai:events:stream"),
+  /** Primary Redis stream key name (defaults to the app ID events stream) */
+  streamKey: z.string().default(`${APP_ID}:events:stream`),
   /** Maximum number of entries retained in the stream (approximate trimming) */
   maxLen: z.number().int().positive().default(100_000),
   /** Whether to use approximate trimming (`~`) for O(1) performance */
@@ -24,9 +25,9 @@ export type RedisStreamPublisherConfig = z.infer<typeof RedisStreamPublisherConf
  */
 export const RedisStreamConsumerConfigSchema = z.object({
   /** Redis stream key to consume from */
-  streamKey: z.string().default("orchestrai:events:stream"),
+  streamKey: z.string().default(`${APP_ID}:events:stream`),
   /** Name of the consumer group */
-  groupName: z.string().default("orchestrai-consumers"),
+  groupName: z.string().default(`${APP_ID}-consumers`),
   /** Unique name of this specific consumer instance */
   consumerName: z.string().default(() => `consumer-${Math.random().toString(36).slice(2, 10)}`),
   /** Maximum events read per iteration batch */

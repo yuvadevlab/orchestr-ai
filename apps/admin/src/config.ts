@@ -49,8 +49,8 @@ export function loadAdminConfig(): AdminConfig {
     host: process.env.ADMIN_HOST || "0.0.0.0",
     port: Number.isNaN(port) ? 4005 : port,
     operatorJwtSecret:
-      process.env.OPERATOR_JWT_SECRET || "orchestrai-operator-jwt-secret-default-key",
-    adminApiKey: process.env.ADMIN_API_KEY || "orchestrai-admin-api-key-default",
+      process.env.OPERATOR_JWT_SECRET || "orchestr-ai-operator-jwt-secret-default-key",
+    adminApiKey: process.env.ADMIN_API_KEY || "orchestr-ai-admin-api-key-default",
     corsAllowedOrigins,
     nodeEnv: process.env.NODE_ENV || "development",
     shutdownTimeoutMs: Number.isNaN(shutdownTimeoutMs) ? 5000 : shutdownTimeoutMs,

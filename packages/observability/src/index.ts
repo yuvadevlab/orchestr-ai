@@ -5,6 +5,7 @@
 
 import { Tracer, OtlpHttpSpanExporter, InMemorySpanExporter } from "./tracing";
 import { MetricRegistry, registerStandardMetrics, type StandardMetrics } from "./metrics";
+import { APP_ID } from "@orchestr-ai/shared-types";
 
 export * from "./context";
 export * from "./tracing";
@@ -31,7 +32,7 @@ export function initObservability(options: ObservabilityOptions = {}): {
   registry: MetricRegistry;
   metrics: StandardMetrics;
 } {
-  const serviceName = options.serviceName || process.env.SERVICE_NAME || "orchestrai";
+  const serviceName = options.serviceName || process.env.SERVICE_NAME || APP_ID;
   const exporter = options.useMemoryExporter
     ? new InMemorySpanExporter()
     : new OtlpHttpSpanExporter(options.otlpEndpoint || process.env.OTEL_EXPORTER_OTLP_ENDPOINT);

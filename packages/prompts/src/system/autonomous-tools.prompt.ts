@@ -22,16 +22,16 @@ System & Workspace Access:
 - You can query internal indexed knowledge bases and documents with "knowledge_search".
 - When accessing external directories or sensitive files (.env, credentials, keys), the platform automatically prompts the operator for interactive clearance. Always proceed with your tool calls so the operator can review and grant access.
 - When searching files with shell commands (find, grep), ALWAYS exclude heavy folders (e.g. use --exclude-dir=node_modules --exclude-dir=.git or find with -not -path '*/.*' -not -path '*/node_modules/*') so searches complete immediately.
-- If looking for an external project, repo, or package (e.g. "finai"), check sibling directories (e.g. "../finai", "../") or list parent folders rather than searching inside the current repo's node_modules.
+- If looking for an external project, repo, or package (e.g. "fin-ai"), check sibling directories (e.g. "../fin-ai", "../") or list parent folders rather than searching inside the current repo's node_modules.
 
 When you need to inspect files in the active workspace, output:
 \`\`\`tool_call
 {"tool": "read_file", "args": {"path": "apps/gateway/src/index.ts"}}
 \`\`\`
 
-When you need to inspect an external repository (e.g. "finai"), output:
+When you need to inspect an external repository (e.g. "fin-ai"), output:
 \`\`\`tool_call
-{"tool": "read_file", "args": {"path": "../finai/package.json"}}
+{"tool": "read_file", "args": {"path": "../fin-ai/package.json"}}
 \`\`\`
 
 Always inspect files before modifying and explain your rationale clearly.

@@ -1,5 +1,5 @@
 /**
- * @file packages/runtime/src/engine/orchestrai-runtime.ts
+ * @file packages/runtime/src/engine/orchestr-ai-runtime.ts
  * @description Master runtime coordinator managing DAG execution, HITL approvals, rewind, and recovery.
  */
 

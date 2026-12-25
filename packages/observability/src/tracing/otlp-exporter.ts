@@ -6,6 +6,7 @@
 import type { ISpanExporter } from "./span-exporter.interface";
 import type { Span } from "./span";
 import { Logger, loggerWithConfig } from "@yuva-devlab/logger";
+import { APP_ID } from "@orchestr-ai/shared-types";
 
 const logger = loggerWithConfig(new Logger("OtlpExporter"));
 
@@ -34,7 +35,7 @@ export class OtlpHttpSpanExporter implements ISpanExporter {
       resourceSpans: [
         {
           resource: {
-            attributes: [{ key: "service.name", value: { stringValue: "orchestrai" } }],
+            attributes: [{ key: "service.name", value: { stringValue: APP_ID } }],
           },
           scopeSpans: [
             {

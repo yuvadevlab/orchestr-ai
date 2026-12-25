@@ -7,6 +7,7 @@
 
 import { Redis } from "ioredis";
 import { Logger, loggerWithConfig } from "@yuva-devlab/logger";
+import { APP_ID } from "@orchestr-ai/shared-types";
 import type { GatewayRequest, GatewayResponse } from "@/routes";
 
 const logger = loggerWithConfig(new Logger("KillSwitchMiddleware"));
@@ -44,8 +45,8 @@ export async function initKillSwitchSubscriber(redisUrl?: string): Promise<void>
 
       try {
         const payload = JSON.parse(message) as AppStatePayload;
-        // Check if event targets orchestrai or global kill-switch
-        if (payload.appId === "orchestrai" || payload.appId === "*") {
+        // Check if event targets orchestr-ai or global kill-switch
+        if (payload.appId === APP_ID || payload.appId === "*") {
           isAppActive = payload.isActive;
           maintenanceNote = payload.maintenanceNote || null;
 

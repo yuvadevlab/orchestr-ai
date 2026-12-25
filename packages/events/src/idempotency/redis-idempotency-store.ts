@@ -5,6 +5,7 @@
 
 import { Logger, loggerWithConfig } from "@yuva-devlab/logger";
 import type { Redis } from "ioredis";
+import { APP_ID } from "@orchestr-ai/shared-types";
 import type { IdempotencyRecord } from "./idempotency-record.schema";
 import type { AcquireKeyResult, IIdempotencyStore } from "./idempotency-store.interface";
 
@@ -21,11 +22,11 @@ export class RedisIdempotencyStore implements IIdempotencyStore {
    * Constructs a RedisIdempotencyStore instance.
    *
    * @param redis - Active ioredis client instance.
-   * @param keyPrefix - Key prefix namespace for Redis keys (defaults to "orchestrai:idempotency:").
+   * @param keyPrefix - Key prefix namespace for Redis keys (defaults to the app ID idempotency namespace).
    */
   constructor(
     private readonly redis: Redis,
-    private readonly keyPrefix: string = "orchestrai:idempotency:",
+    private readonly keyPrefix: string = `${APP_ID}:idempotency:`,
   ) {}
 
   /**

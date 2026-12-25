@@ -20,7 +20,7 @@ export interface AgentExecutionWorkerConfig {
 }
 
 /**
- * Dedicated consumer for `orchestrai-agent-execution` queue.
+ * Dedicated consumer for `orchestr-ai-agent-execution` queue.
  */
 export class AgentExecutionWorker extends BaseWorker<
   AgentExecutionJobPayload,

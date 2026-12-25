@@ -6,6 +6,7 @@
 
 import type { ICacheStorage, CacheOptions } from "./cache-storage.interface";
 import { MemoryCacheStorage } from "./memory-cache-storage";
+import { APP_ID } from "@orchestr-ai/core";
 
 /** Minimally required Redis client interface methods */
 export interface SimpleRedisClient {
@@ -25,12 +26,12 @@ export class RedisCacheStorage implements ICacheStorage {
   /**
    * @param redis - Minimal Redis client instance or null for memory fallback
    * @param defaultTtlMs - Default TTL in milliseconds (default: 5 mins)
-   * @param namespace - Optional namespace prefix (default: "orchestrai:cache:")
+   * @param namespace - Optional namespace prefix (defaults to the app ID cache namespace).
    */
   constructor(
     private readonly redis: SimpleRedisClient | null,
     private readonly defaultTtlMs: number = 300_000,
-    namespace: string = "orchestrai:cache:",
+    namespace: string = `${APP_ID}:cache:`,
   ) {
     this.prefix = namespace;
   }

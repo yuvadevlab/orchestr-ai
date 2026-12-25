@@ -44,8 +44,8 @@ export class RealtimeServer {
     await this.redisBroker.start();
 
     // 2. Subscribe to all OrchestrAI realtime event patterns
-    await this.redisBroker.subscribePattern("orchestrai:realtime:*");
-    await this.redisBroker.subscribePattern("orchestrai:events:*");
+    await this.redisBroker.subscribePattern("orchestr-ai:realtime:*");
+    await this.redisBroker.subscribePattern("orchestr-ai:events:*");
 
     // 3. Wire incoming Redis messages to SSE/WebSocket fan-out
     this.redisBroker.onMessage((channel, message) => {
@@ -88,7 +88,7 @@ export class RealtimeServer {
    */
   private fanOutToSubscribers(channel: string, message: string): void {
     // Derive the SSE/WebSocket topic from the Redis channel
-    // Convention: 'orchestrai:realtime:execution:<id>' → 'execution:<id>'
+    // Convention: 'orchestr-ai:realtime:execution:<id>' → 'execution:<id>'
     const topic = channel.replace(REALTIME_CHANNEL_PREFIX_REGEX, "");
     const delivered = this.subscriptions.broadcastToTopic(topic, message, this.registry);
 
@@ -108,7 +108,7 @@ export class RealtimeServer {
 
     // Propagate via Redis for cross-instance delivery
     if (this.redisBroker?.isConnected) {
-      await this.redisBroker.publish(`orchestrai:realtime:${topic}`, ssePayload);
+      await this.redisBroker.publish(`orchestr-ai:realtime:${topic}`, ssePayload);
     }
   }
 

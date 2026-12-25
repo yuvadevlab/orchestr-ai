@@ -9,7 +9,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { getOrCreatePool } from "./pool";
 
 declare global {
-  var orchestraiPrisma: PrismaClient | undefined;
+  var orchestrAiPrisma: PrismaClient | undefined;
 }
 
 /**
@@ -18,8 +18,8 @@ declare global {
  * @returns Configured PrismaClient instance
  */
 export function getPrismaClient(): PrismaClient {
-  if (globalThis.orchestraiPrisma) {
-    return globalThis.orchestraiPrisma;
+  if (globalThis.orchestrAiPrisma) {
+    return globalThis.orchestrAiPrisma;
   }
 
   const pool = getOrCreatePool();
@@ -29,7 +29,7 @@ export function getPrismaClient(): PrismaClient {
 
   // Cache client on global object in non-production environments to avoid hot-reload connection exhaustion
   if (process.env.NODE_ENV !== "production") {
-    globalThis.orchestraiPrisma = client;
+    globalThis.orchestrAiPrisma = client;
   }
 
   return client;

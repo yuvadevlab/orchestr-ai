@@ -6,4 +6,4 @@
 export * from "./runtime-context";
 export * from "./agent-graph-builder";
 export * from "./runtime-approval-coordinator";
-export * from "./orchestrai-runtime";
+export * from "./orchestr-ai-runtime";

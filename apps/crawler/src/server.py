@@ -3,7 +3,9 @@ apps/crawler/src/server.py
 FastAPI server exposing Playwright browser automation, deep crawling, and RAG ingestion endpoints.
 """
 
+import json
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 import uvicorn
 from fastapi import FastAPI, HTTPException
@@ -14,6 +16,9 @@ from .config import settings
 from .crawler import crawler
 from .ingestion import ingest_page_to_rag
 from .parser import parse_html_document
+
+ROOT_PACKAGE_JSON = Path(__file__).resolve().parents[3] / "package.json"
+APP_ID = json.loads(ROOT_PACKAGE_JSON.read_text())["name"]
 
 
 @asynccontextmanager
@@ -54,7 +59,7 @@ class CrawlRequest(BaseModel):
 @app.get("/ready")
 async def health_check():
     """Health probe endpoint."""
-    return {"status": "ok", "service": "orchestrai-crawler"}
+    return {"status": "ok", "service": f"{APP_ID}-crawler"}
 
 
 @app.post("/scrape")

@@ -35,7 +35,7 @@ function getInitials(name: string): string {
 
 /**
  * Visual card representing a registered agent in the cluster.
- * Follows the orchestrai-src specialist card layout.
+ * Follows the orchestr-ai-src specialist card layout.
  *
  * @param props.agent - Agent data entity.
  */

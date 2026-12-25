@@ -4,6 +4,11 @@
  * Exports shared enums, system constants, and universal type contracts.
  */
 
+import rootPkg from "../../../package.json";
+
+/** Canonical application ID sourced from the repository root package name. */
+export const APP_ID = rootPkg.name;
+
 export * from "./enums";
 export * from "./error-codes";
 export * from "./constants";

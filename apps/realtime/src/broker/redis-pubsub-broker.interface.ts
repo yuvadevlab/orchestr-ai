@@ -34,7 +34,7 @@ export interface IRedisPubSubBroker {
   /**
    * Subscribes to a channel name or glob pattern.
    *
-   * @param pattern - Channel or pattern name (e.g., 'orchestrai:realtime:*')
+   * @param pattern - Channel or pattern name (e.g., 'orchestr-ai:realtime:*')
    */
   subscribePattern(pattern: string): Promise<void>;
 

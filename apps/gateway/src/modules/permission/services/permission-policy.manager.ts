@@ -38,7 +38,7 @@ class PermissionPolicyManager {
 
   constructor() {
     const root = resolveMonorepoRoot();
-    this.configPath = path.join(root, ".orchestrai", "permissions.json");
+    this.configPath = path.join(root, ".orchestr-ai", "permissions.json");
     this.permanentGrants = loadPermanentPermissions(this.configPath);
   }
 

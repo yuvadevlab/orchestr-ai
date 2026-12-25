@@ -19,7 +19,7 @@ export interface DeadLetterWorkerConfig {
 }
 
 /**
- * Dedicated consumer for `orchestrai-dead-letter` queue.
+ * Dedicated consumer for `orchestr-ai-dead-letter` queue.
  */
 export class DeadLetterWorker extends BaseWorker<DeadLetterJobPayload, DeadLetterResult> {
   constructor(config: DeadLetterWorkerConfig) {

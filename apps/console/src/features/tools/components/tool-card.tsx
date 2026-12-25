@@ -79,7 +79,7 @@ export interface ToolCardProps {
 /**
  * Visual card displaying a tool definition with toggle switch, description,
  * permission policy pill, and sandboxed containment badge.
- * Matches the official orchestrai-src aesthetic with zero hardcoded metrics.
+ * Matches the official orchestr-ai-src aesthetic with zero hardcoded metrics.
  */
 export function ToolCard({ tool, onToggle, isPending = false }: ToolCardProps): React.JSX.Element {
   const isEnabled = tool.isEnabled ?? true;

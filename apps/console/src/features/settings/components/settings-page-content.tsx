@@ -2,7 +2,7 @@
 
 /**
  * @file settings-page-content.tsx
- * @description Workspace settings page following orchestrai-src layout — profile, API keys, and preferences.
+ * @description Workspace settings page following orchestr-ai-src layout — profile, API keys, and preferences.
  * @module apps/console/features/settings
  */
 
@@ -17,7 +17,7 @@ import { SettingsProfileCard } from "./settings-profile-card";
 import { SettingsPreferencesCard } from "./settings-preferences-card";
 
 /**
- * Settings page content matching orchestrai-src reference UI.
+ * Settings page content matching orchestr-ai-src reference UI.
  */
 export function SettingsPageContent(): React.JSX.Element {
   const { user } = useAuth();

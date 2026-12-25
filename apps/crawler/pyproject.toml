@@ -3,7 +3,7 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "orchestrai-crawler"
+name = "orchestr-ai-crawler"
 version = "0.1.0"
 description = "Playwright browser automation and RAG ingestion service for OrchestrAI"
 readme = "README.md"

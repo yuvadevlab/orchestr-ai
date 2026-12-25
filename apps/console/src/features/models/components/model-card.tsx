@@ -3,7 +3,7 @@
 /**
  * @file model-card.tsx
  * @description Card component displaying an active LLM model with context limits, status, and provider.
- * Follows the layout and status badges from orchestrai-src.
+ * Follows the layout and status badges from orchestr-ai-src.
  * @module apps/console/features/models/components
  */
 

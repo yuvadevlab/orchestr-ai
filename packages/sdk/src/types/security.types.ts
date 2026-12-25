@@ -50,10 +50,10 @@ export interface CostBudgetOptions {
  * Cryptographic headers appended by the HMAC request signing engine.
  */
 export interface SignedRequestHeaders {
-  "x-orchestrai-client-id": string;
-  "x-orchestrai-timestamp": string;
-  "x-orchestrai-nonce": string;
-  "x-orchestrai-signature": string;
-  "x-orchestrai-content-hash": string;
+  "x-orchestr-ai-client-id": string;
+  "x-orchestr-ai-timestamp": string;
+  "x-orchestr-ai-nonce": string;
+  "x-orchestr-ai-signature": string;
+  "x-orchestr-ai-content-hash": string;
   [header: string]: string;
 }
